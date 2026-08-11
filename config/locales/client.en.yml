@@ -23,12 +23,6 @@ en:
       visibility:
         only_self: "Only visible to self"
         everyone: "Visible to everyone"
-      level_names:
-        newuser: "New User"
-        basic: "Basic User"
-        member: "Member"
-        regular: "Regular"
-        leader: "Leader"
       metrics:
         days_visited: "Days Visited"
         topics_entered: "Topics Entered"

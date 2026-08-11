@@ -38,7 +38,7 @@ export default class TlProgressSummary extends Component {
 
   levelName(level) {
     const keys = ["newuser", "basic", "member", "regular", "leader"];
-    return i18n(`trustlevel_display.level_names.${keys[level] || "newuser"}`);
+    return i18n(`trust_levels.names.${keys[level] || "newuser"}`);
   }
 
   <template>

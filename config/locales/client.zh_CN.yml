@@ -18,12 +18,6 @@ zh_CN:
       visibility:
         only_self: "仅自己可见"
         everyone: "所有人可见"
-      level_names:
-        newuser: "新用户"
-        basic: "基础用户"
-        member: "会员"
-        regular: "常驻用户"
-        leader: "领袖"
       metrics:
         days_visited: "访问天数"
         topics_entered: "浏览话题数"
