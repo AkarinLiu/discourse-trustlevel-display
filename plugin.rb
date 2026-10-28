@@ -13,7 +13,7 @@ enabled_site_setting :trustlevel_display_enabled
 
 Discourse::Application.routes.append do
   get "u/:username/trustlevel" => "users#show",
-      :constraints => { username: RouteFormat.username }
+      constraints: { username: RouteFormat.username }
 end
 
 module ::TrustLevelDisplay

@@ -1,12 +1,11 @@
 import Component from "@glimmer/component";
 import { service } from "@ember/service";
-import TlProgressBar from "./tl-progress-bar";
 import dIcon from "discourse/ui-kit/helpers/d-icon";
 import { i18n } from "discourse-i18n";
+import TlProgressBar from "./tl-progress-bar.gjs";
 
 export default class TlProgressSummaryCard extends Component {
   @service siteSettings;
-
 
   get progress() {
     return this.args.outletArgs?.user?.tl_progress;

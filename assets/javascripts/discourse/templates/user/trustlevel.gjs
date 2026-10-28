@@ -1,16 +1,12 @@
 import Component from "@glimmer/component";
 import { tracked } from "@glimmer/tracking";
-import { action } from "@ember/object";
 import { on } from "@ember/modifier";
-import { service } from "@ember/service";
-import TlProgressBar from "../../components/tl-progress-bar";
+import { action } from "@ember/object";
 import dIcon from "discourse/ui-kit/helpers/d-icon";
 import { i18n } from "discourse-i18n";
+import TlProgressBar from "../../components/tl-progress-bar.gjs";
 
 export default class UserTrustLevelDisplay extends Component {
-  @service siteSettings;
-
-
   @tracked showDetails = false;
 
   get model() {
@@ -68,7 +64,9 @@ export default class UserTrustLevelDisplay extends Component {
 
       {{#if this.model.is_tl4}}
         <div class="tl-display-page__tl4-notice">
-          <span class="tl-display-page__tl4-icon">{{dIcon "circle-check"}}</span>
+          <span class="tl-display-page__tl4-icon">{{dIcon
+              "circle-check"
+            }}</span>
           <p>{{i18n "trustlevel_display.tl4_status"}}</p>
         </div>
       {{else}}
@@ -82,13 +80,21 @@ export default class UserTrustLevelDisplay extends Component {
         <div class="tl-display-page__header">
           <div class="tl-display-page__level-info">
             <div class="tl-display-page__current-level">
-              <span class="tl-display-page__level-label">{{i18n "trustlevel_display.current_level"}}</span>
-              <span class="tl-display-page__level-badge">{{this.currentLevelName}}</span>
+              <span class="tl-display-page__level-label">{{i18n
+                  "trustlevel_display.current_level"
+                }}</span>
+              <span
+                class="tl-display-page__level-badge"
+              >{{this.currentLevelName}}</span>
             </div>
             <div class="tl-display-page__arrow">→</div>
             <div class="tl-display-page__next-level">
-              <span class="tl-display-page__level-label">{{i18n "trustlevel_display.next_level"}}</span>
-              <span class="tl-display-page__level-badge">{{this.nextLevelName}}</span>
+              <span class="tl-display-page__level-label">{{i18n
+                  "trustlevel_display.next_level"
+                }}</span>
+              <span
+                class="tl-display-page__level-badge"
+              >{{this.nextLevelName}}</span>
             </div>
           </div>
         </div>
@@ -96,8 +102,8 @@ export default class UserTrustLevelDisplay extends Component {
         <div class="tl-display-page__overall">
           <h3>{{i18n "trustlevel_display.overall_progress"}}</h3>
           <TlProgressBar
-            @percentage={{this.model.overall_progress_percent}}
             @label={{this.overallProgressLabel}}
+            @percentage={{this.model.overall_progress_percent}}
           />
         </div>
 
@@ -123,7 +129,9 @@ export default class UserTrustLevelDisplay extends Component {
                       /
                       {{req.required}}
                       {{#if req.at_risk}}
-                        <span class="tl-display-page__requirement-status --at-risk">
+                        <span
+                          class="tl-display-page__requirement-status --at-risk"
+                        >
                           {{i18n "trustlevel_display.requirement_at_risk"}}
                         </span>
                       {{else if req.met}}
@@ -131,7 +139,9 @@ export default class UserTrustLevelDisplay extends Component {
                           {{i18n "trustlevel_display.requirement_met"}}
                         </span>
                       {{else}}
-                        <span class="tl-display-page__requirement-status --pending">
+                        <span
+                          class="tl-display-page__requirement-status --pending"
+                        >
                           {{i18n "trustlevel_display.requirement_pending"}}
                         </span>
                       {{/if}}

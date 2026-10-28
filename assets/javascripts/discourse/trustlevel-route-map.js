@@ -2,6 +2,6 @@ export default {
   resource: "user",
   path: "users/:username",
   map() {
-    this.route("trustlevel", { path: "/trustlevel" });
+    this.route("trustlevel");
   },
 };

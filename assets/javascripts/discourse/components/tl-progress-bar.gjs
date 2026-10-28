@@ -1,9 +1,9 @@
 import Component from "@glimmer/component";
-import { htmlSafe } from "@ember/template";
+import { trustHTML } from "@ember/template";
 
 export default class TlProgressBar extends Component {
   get fillWidth() {
-    return htmlSafe(`width: ${Math.min(this.args.percentage, 100)}%`);
+    return trustHTML(`width: ${Math.min(this.args.percentage, 100)}%`);
   }
 
   get barClass() {

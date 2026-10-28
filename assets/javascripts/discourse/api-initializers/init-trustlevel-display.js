@@ -1,7 +1,7 @@
 import { apiInitializer } from "discourse/lib/api";
-import I18n from "I18n";
-import TlProgressSummary from "../components/tl-progress-summary";
-import TlProgressSummaryCard from "../components/tl-progress-summary-card";
+import { i18n } from "discourse-i18n";
+import TlProgressSummary from "../components/tl-progress-summary.gjs";
+import TlProgressSummaryCard from "../components/tl-progress-summary-card.gjs";
 
 export default apiInitializer((api) => {
   const currentUser = api.getCurrentUser();
@@ -20,7 +20,7 @@ export default apiInitializer((api) => {
     name: "trustlevel",
     route: "user.trustlevel",
     models: [currentUser.username],
-    text: I18n.t("trustlevel_display.title"),
+    text: i18n("trustlevel_display.title"),
     icon: "chart-bar",
   });
 });

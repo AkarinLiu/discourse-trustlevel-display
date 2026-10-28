@@ -1,6 +1,19 @@
 {
   "private": true,
-  "dependencies": {
-    "discourse": "npm:@discourse/types@*"
+  "devDependencies": {
+    "@discourse/lint-configs": "3.8.2",
+    "discourse": "npm:@discourse/types@2026.10.0-a5125163",
+    "eslint": "10.6.0",
+    "prettier": "3.8.1",
+    "stylelint": "17.5.0"
+  },
+  "scripts": {
+    "lint": "pnpm lint:js && pnpm lint:css && pnpm lint:prettier",
+    "lint:js": "eslint assets/javascripts test/javascripts --no-error-on-unmatched-pattern",
+    "lint:css": "stylelint 'assets/stylesheets/**/*.scss' --allow-empty-input",
+    "lint:prettier": "prettier 'assets/stylesheets/**/*.scss' '{assets,test}/javascripts/**/*.{js,gjs}' --check --no-error-on-unmatched-pattern"
+  },
+  "engines": {
+    "node": ">= 22"
   }
 }

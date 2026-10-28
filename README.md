@@ -87,9 +87,19 @@ LOAD_PLUGINS=1 bin/turbo_rspec plugins/discourse-trustlevel-display/spec/system
 bin/rake plugin:qunit['discourse-trustlevel-display','1200000']
 ```
 
+Run the linters:
+
+```bash
+bundle install
+bundle exec rubocop .
+
+pnpm install
+pnpm lint
+```
+
 ### CI
 
-`.github/workflows/discourse-plugin.yml` calls Discourse's reusable [plugin workflow](https://github.com/discourse/.github/blob/main/.github/workflows/discourse-plugin.yml) on pushes, pull requests, and manual runs. It automatically detects and runs backend, frontend, and system tests against the latest Discourse core, plus core boot and compatibility checks. The linting job is skipped because this repository does not bundle Ruby/JS lint tooling.
+`.github/workflows/discourse-plugin.yml` calls Discourse's reusable [plugin workflow](https://github.com/discourse/.github/blob/main/.github/workflows/discourse-plugin.yml) on pushes, pull requests, and manual runs. It automatically detects and runs backend, frontend, and system tests against the latest Discourse core, plus core boot and compatibility checks. The linting job runs RuboCop and the ESLint, Stylelint, and Prettier checks.
 
 ### License
 
@@ -155,9 +165,19 @@ LOAD_PLUGINS=1 bin/turbo_rspec plugins/discourse-trustlevel-display/spec/system
 bin/rake plugin:qunit['discourse-trustlevel-display','1200000']
 ```
 
+运行代码检查：
+
+```bash
+bundle install
+bundle exec rubocop .
+
+pnpm install
+pnpm lint
+```
+
 ### 持续集成
 
-`.github/workflows/discourse-plugin.yml` 会在推送、Pull Request 和手动触发时调用 Discourse 官方可复用的[插件工作流](https://github.com/discourse/.github/blob/main/.github/workflows/discourse-plugin.yml)，自动检测并运行后端、前端和系统测试，同时执行核心启动与版本兼容性检查。由于仓库暂未内置 Ruby/JS 代码检查工具，lint 任务已跳过。
+`.github/workflows/discourse-plugin.yml` 会在推送、Pull Request 和手动触发时调用 Discourse 官方可复用的[插件工作流](https://github.com/discourse/.github/blob/main/.github/workflows/discourse-plugin.yml)，自动检测并运行后端、前端和系统测试，同时执行核心启动与版本兼容性检查。lint 任务会运行 RuboCop 以及 ESLint、Stylelint、Prettier 检查。
 
 ### 许可证
 

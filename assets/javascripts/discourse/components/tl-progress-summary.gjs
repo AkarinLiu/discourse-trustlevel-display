@@ -1,12 +1,11 @@
 import Component from "@glimmer/component";
 import { service } from "@ember/service";
-import TlProgressBar from "./tl-progress-bar";
 import dIcon from "discourse/ui-kit/helpers/d-icon";
 import { i18n } from "discourse-i18n";
+import TlProgressBar from "./tl-progress-bar.gjs";
 
 export default class TlProgressSummary extends Component {
   @service siteSettings;
-
 
   get progress() {
     // Support both direct @progress and @outletArgs (from renderInOutlet)
@@ -57,11 +56,18 @@ export default class TlProgressSummary extends Component {
             </div>
           {{else}}
             <div class="tl-progress-summary__levels">
-              <span class="tl-progress-summary__current">{{this.currentLevelName}}</span>
+              <span
+                class="tl-progress-summary__current"
+              >{{this.currentLevelName}}</span>
               <span class="tl-progress-summary__arrow">→</span>
-              <span class="tl-progress-summary__next">{{this.nextLevelName}}</span>
+              <span
+                class="tl-progress-summary__next"
+              >{{this.nextLevelName}}</span>
             </div>
-            <TlProgressBar @percentage={{this.progressPercent}} @label={{this.progressLabel}} />
+            <TlProgressBar
+              @label={{this.progressLabel}}
+              @percentage={{this.progressPercent}}
+            />
           {{/if}}
         </div>
       </li>

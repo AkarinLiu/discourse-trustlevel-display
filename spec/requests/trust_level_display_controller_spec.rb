@@ -67,7 +67,7 @@ describe TrustLevelDisplay::TrustLevelDisplayController do
       expect(response.status).to eq(403)
     end
 
-    it "works for TL4 user" do
+    it "returns progress for a TL4 user" do
       user.update!(trust_level: TrustLevel[4])
       sign_in(user)
       get "/trustlevel/progress/#{user.username}.json"
