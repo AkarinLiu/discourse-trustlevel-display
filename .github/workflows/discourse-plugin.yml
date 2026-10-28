@@ -1,0 +1,15 @@
+name: Discourse Plugin
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  ci:
+    uses: discourse/.github/.github/workflows/discourse-plugin.yml@v1
+    with:
+      # No Ruby/JS lint tooling is bundled with this plugin yet; run the test matrix only.
+      skip_linting: true
