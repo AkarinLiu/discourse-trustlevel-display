@@ -5,7 +5,7 @@ require "rails_helper"
 describe TrustLevelDisplay::TrustLevelDisplayController do
   fab!(:user) { Fabricate(:user, trust_level: TrustLevel[0]) }
   fab!(:other_user) { Fabricate(:user, trust_level: TrustLevel[1]) }
-  fab!(:admin) { Fabricate(:admin) }
+  fab!(:admin)
 
   before do
     SiteSetting.trustlevel_display_enabled = true

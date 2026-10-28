@@ -147,7 +147,7 @@ describe TrustLevelDisplay::TrustLevelProgress do
 
     it "returns a boolean for TL3 users" do
       progress = described_class.new(user)
-      expect([true, false]).to include(progress.downgrade_risk)
+      expect(progress.downgrade_risk).to be(true).or be(false)
     end
   end
 end
