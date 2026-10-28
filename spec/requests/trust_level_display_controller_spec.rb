@@ -10,6 +10,8 @@ describe TrustLevelDisplay::TrustLevelDisplayController do
   before do
     SiteSetting.trustlevel_display_enabled = true
     SiteSetting.trustlevel_display_visibility = "everyone"
+    # Core hides zero-post profiles from low-trust viewers, which would 403 before the plugin check.
+    SiteSetting.hide_new_user_profiles = false
   end
 
   describe "GET #show" do
