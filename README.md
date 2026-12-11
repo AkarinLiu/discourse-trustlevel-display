@@ -13,7 +13,7 @@ A Discourse plugin that shows users their trust level upgrade progress and warns
 ### Features
 
 - **Progress on the user card and profile summary** — rendered through the `user-card-before-badges` and `user-summary-stat` outlets.
-- **Dedicated progress page** — available at `/u/<username>/trustlevel`, with a sidebar link to your own page.
+- **Dedicated progress page** — available at `/u/<username>/trustlevel`, linked from the community sidebar and the user profile navigation (including the user nav sidebar).
 - **Requirement breakdown** — shows current value, required value, and percentage for each TL1 and TL2 requirement.
 - **TL3 downgrade risk** — checks Discourse's own TL3 requirements and flags any metric that falls below 90% of its threshold.
 - **Visibility control** — progress can be visible only to the user and staff, or to everyone.
@@ -114,7 +114,7 @@ MIT
 ### 功能
 
 - **用户卡片与个人简介摘要**：通过 `user-card-before-badges` 和 `user-summary-stat` 插槽展示紧凑的进度条。
-- **独立进度页**：访问 `/u/<用户名>/trustlevel`，侧边栏也会提供进入自己进度页的入口。
+- **独立进度页**：访问 `/u/<用户名>/trustlevel`，可从社区侧边栏和用户资料导航（包括用户资料侧边栏）进入。
 - **升级要求明细**：展示 TL1、TL2 每项要求的当前值、目标值和完成百分比。
 - **TL3 降级风险**：检查 Discourse 自带的 TL3 要求，任何指标低于阈值的 90% 时标记为有风险。
 - **可见性控制**：进度可以仅对本人和staff可见，也可以对所有人可见。
