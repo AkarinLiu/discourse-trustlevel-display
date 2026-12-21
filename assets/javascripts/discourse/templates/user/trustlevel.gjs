@@ -25,6 +25,13 @@ export default class UserTrustLevelDisplay extends Component {
     return this.model.trust_level >= 3;
   }
 
+  get requirements() {
+    return (this.model.requirements || []).map((req) => ({
+      ...req,
+      showAtRisk: this.isTl3OrAbove && req.at_risk,
+    }));
+  }
+
   get nextLevelName() {
     if (this.model.is_tl4) {
       return this.levelName(4);
@@ -46,10 +53,6 @@ export default class UserTrustLevelDisplay extends Component {
     return this.showDetails
       ? i18n("trustlevel_display.hide_requirements")
       : i18n("trustlevel_display.requirements_title");
-  }
-
-  isAtRisk(req) {
-    return this.isTl3OrAbove && req.at_risk;
   }
 
   levelName(level) {
@@ -126,7 +129,7 @@ export default class UserTrustLevelDisplay extends Component {
 
           {{#if this.showDetails}}
             <div class="tl-display-page__details">
-              {{#each this.model.requirements as |req|}}
+              {{#each this.requirements as |req|}}
                 <div class="tl-display-page__requirement">
                   <div class="tl-display-page__requirement-header">
                     <span class="tl-display-page__requirement-name">
@@ -140,7 +143,7 @@ export default class UserTrustLevelDisplay extends Component {
                         <span class="tl-display-page__requirement-status --met">
                           {{i18n "trustlevel_display.requirement_met"}}
                         </span>
-                      {{else if (this.isAtRisk req)}}
+                      {{else if req.showAtRisk}}
                         <span
                           class="tl-display-page__requirement-status --at-risk"
                         >
@@ -157,7 +160,7 @@ export default class UserTrustLevelDisplay extends Component {
                   </div>
                   <TlProgressBar
                     @percentage={{req.percentage}}
-                    @variant={{if (this.isAtRisk req) "warning" "default"}}
+                    @variant={{if req.showAtRisk "warning" "default"}}
                   />
                 </div>
               {{/each}}
