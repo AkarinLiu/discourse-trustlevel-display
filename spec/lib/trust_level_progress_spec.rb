@@ -128,6 +128,28 @@ describe TrustLevelDisplay::TrustLevelProgress do
     end
   end
 
+  describe "#requirements for TL2" do
+    before { user.update!(trust_level: TrustLevel[2]) }
+
+    it "returns TL3 requirements without at-risk flags" do
+      progress = described_class.new(user)
+      reqs = progress.requirements
+      expect(reqs.map { |r| r[:name] }).to include("days_visited")
+      expect(reqs).to all(include(at_risk: false))
+    end
+  end
+
+  describe "#requirements for TL3" do
+    before { user.update!(trust_level: TrustLevel[3]) }
+
+    it "returns TL3 requirements with at-risk flags" do
+      progress = described_class.new(user)
+      reqs = progress.requirements
+      expect(reqs.map { |r| r[:name] }).to include("days_visited")
+      expect(reqs.any? { |r| r[:at_risk] }).to be true
+    end
+  end
+
   describe "#requirements for TL4" do
     it "returns empty array for TL4 user" do
       user.update!(trust_level: TrustLevel[4])

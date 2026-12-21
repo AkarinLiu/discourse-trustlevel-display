@@ -237,9 +237,9 @@
       color: var(--success);
     }
 
-    &.--pending {
-      background: var(--highlight-low);
-      color: var(--primary);
+    &.--unmet {
+      background: var(--primary-low);
+      color: var(--primary-medium);
     }
 
     &.--at-risk {

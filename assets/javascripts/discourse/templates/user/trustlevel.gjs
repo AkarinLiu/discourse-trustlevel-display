@@ -21,6 +21,10 @@ export default class UserTrustLevelDisplay extends Component {
     return this.levelName(this.model.trust_level);
   }
 
+  get isTl3OrAbove() {
+    return this.model.trust_level >= 3;
+  }
+
   get nextLevelName() {
     if (this.model.is_tl4) {
       return this.levelName(4);
@@ -42,6 +46,10 @@ export default class UserTrustLevelDisplay extends Component {
     return this.showDetails
       ? i18n("trustlevel_display.hide_requirements")
       : i18n("trustlevel_display.requirements_title");
+  }
+
+  isAtRisk(req) {
+    return this.isTl3OrAbove && req.at_risk;
   }
 
   levelName(level) {
@@ -128,28 +136,28 @@ export default class UserTrustLevelDisplay extends Component {
                       {{req.current}}
                       /
                       {{req.required}}
-                      {{#if req.at_risk}}
+                      {{#if req.met}}
+                        <span class="tl-display-page__requirement-status --met">
+                          {{i18n "trustlevel_display.requirement_met"}}
+                        </span>
+                      {{else if (this.isAtRisk req)}}
                         <span
                           class="tl-display-page__requirement-status --at-risk"
                         >
                           {{i18n "trustlevel_display.requirement_at_risk"}}
                         </span>
-                      {{else if req.met}}
-                        <span class="tl-display-page__requirement-status --met">
-                          {{i18n "trustlevel_display.requirement_met"}}
-                        </span>
                       {{else}}
                         <span
-                          class="tl-display-page__requirement-status --pending"
+                          class="tl-display-page__requirement-status --unmet"
                         >
-                          {{i18n "trustlevel_display.requirement_pending"}}
+                          {{i18n "trustlevel_display.requirement_unmet"}}
                         </span>
                       {{/if}}
                     </span>
                   </div>
                   <TlProgressBar
                     @percentage={{req.percentage}}
-                    @variant={{if req.at_risk "warning" "default"}}
+                    @variant={{if (this.isAtRisk req) "warning" "default"}}
                   />
                 </div>
               {{/each}}

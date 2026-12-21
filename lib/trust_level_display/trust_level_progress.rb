@@ -21,12 +21,12 @@ module ::TrustLevelDisplay
     def requirements
       return [] if is_tl4
 
-      case next_level
-      when 1
+      case trust_level
+      when TrustLevel[0]
         tl1_requirements
-      when 2
+      when TrustLevel[1]
         tl2_requirements
-      when 3
+      when TrustLevel[2], TrustLevel[3]
         tl3_downgrade_check
       else
         []
@@ -143,7 +143,7 @@ module ::TrustLevelDisplay
       }
     end
 
-    # TL3 downgrade metric: shows risk (below 90% low-water mark)
+    # TL3 downgrade metric: shows risk (below 90% low-water mark) only for TL3+ users
     def downgrade_metric(name, current, required)
       percentage = required > 0 ? [(current.to_f / required * 100).round, 100].min : 100
       {
@@ -152,7 +152,7 @@ module ::TrustLevelDisplay
         required: required,
         percentage: percentage,
         met: current >= required,
-        at_risk: current < (required * LOW_WATER_MARK),
+        at_risk: tl3_or_above? && current < (required * LOW_WATER_MARK),
       }
     end
 
@@ -167,8 +167,12 @@ module ::TrustLevelDisplay
         required: max_allowed,
         percentage: percentage,
         met: met,
-        at_risk: !met,
+        at_risk: tl3_or_above? && !met,
       }
+    end
+
+    def tl3_or_above?
+      trust_level >= TrustLevel[3]
     end
   end
 end

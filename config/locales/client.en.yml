@@ -13,7 +13,7 @@ en:
       requirements_title: "Requirements"
       hide_requirements: "Hide Requirements"
       requirement_met: "Met"
-      requirement_pending: "In Progress"
+      requirement_unmet: "Not Achieved"
       requirement_at_risk: "At Risk"
       downgrade_risk_warning: "Your Leader status is at risk. Some metrics have dropped below the threshold."
       tl4_status: "You have reached the highest trust level."

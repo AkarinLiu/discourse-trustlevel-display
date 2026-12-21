@@ -8,7 +8,7 @@ zh_CN:
       requirements_title: "升级要求"
       hide_requirements: "隐藏要求"
       requirement_met: "已达成"
-      requirement_pending: "进行中"
+      requirement_unmet: "未达成"
       requirement_at_risk: "有风险"
       downgrade_risk_warning: "您的 Leader 级别存在降级风险。部分指标已低于最低要求。"
       tl4_status: "您已达到最高信任级别。"
