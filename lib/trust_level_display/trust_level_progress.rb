@@ -26,8 +26,10 @@ module ::TrustLevelDisplay
         tl1_requirements
       when TrustLevel[1]
         tl2_requirements
-      when TrustLevel[2], TrustLevel[3]
+      when TrustLevel[2]
         tl3_downgrade_check
+      when TrustLevel[3]
+        tl4_requirements
       else
         []
       end
@@ -102,6 +104,15 @@ module ::TrustLevelDisplay
       ]
     end
 
+    # === TL4 upgrade requirements ===
+
+    # TL4 (Leader) is granted manually by staff and Discourse has no automatic
+    # TL4 requirements. The TL3 requirements are shown as reference conditions
+    # for staying eligible for promotion.
+    def tl4_requirements
+      tl3_downgrade_check
+    end
+
     # === TL3 downgrade risk check ===
 
     def tl3_requirements_obj
@@ -111,22 +122,32 @@ module ::TrustLevelDisplay
     LOW_WATER_MARK = 0.9
 
     def tl3_downgrade_check
-      tl3 = tl3_requirements_obj
+      @tl3_downgrade_check ||= begin
+        tl3 = tl3_requirements_obj
 
-      [
-        downgrade_metric("days_visited", tl3.days_visited, tl3.min_days_visited),
-        downgrade_metric("topics_replied_to", tl3.num_topics_replied_to, tl3.min_topics_replied_to),
-        downgrade_metric("topics_viewed", tl3.topics_viewed, tl3.min_topics_viewed),
-        downgrade_metric("posts_read", tl3.posts_read, tl3.min_posts_read),
-        flagged_metric("num_flagged_posts", tl3.num_flagged_posts, tl3.max_flagged_posts),
-        flagged_metric("num_flagged_by_users", tl3.num_flagged_by_users, tl3.max_flagged_by_users),
-        downgrade_metric("topics_viewed_all_time", tl3.topics_viewed_all_time, tl3.min_topics_viewed_all_time),
-        downgrade_metric("posts_read_all_time", tl3.posts_read_all_time, tl3.min_posts_read_all_time),
-        downgrade_metric("likes_given", tl3.num_likes_given, tl3.min_likes_given),
-        downgrade_metric("likes_received", tl3.num_likes_received, tl3.min_likes_received),
-        downgrade_metric("likes_received_users", tl3.num_likes_received_users, tl3.min_likes_received_users),
-        downgrade_metric("likes_received_days", tl3.num_likes_received_days, tl3.min_likes_received_days),
-      ]
+        [
+          downgrade_metric("days_visited", tl3.days_visited, tl3.min_days_visited),
+          downgrade_metric("topics_replied_to", tl3.num_topics_replied_to, tl3.min_topics_replied_to),
+          downgrade_metric("topics_viewed", tl3.topics_viewed, tl3.min_topics_viewed),
+          downgrade_metric("posts_read", tl3.posts_read, tl3.min_posts_read),
+          flagged_metric("num_flagged_posts", tl3.num_flagged_posts, tl3.max_flagged_posts),
+          flagged_metric("num_flagged_by_users", tl3.num_flagged_by_users, tl3.max_flagged_by_users),
+          downgrade_metric("topics_viewed_all_time", tl3.topics_viewed_all_time, tl3.min_topics_viewed_all_time),
+          downgrade_metric("posts_read_all_time", tl3.posts_read_all_time, tl3.min_posts_read_all_time),
+          downgrade_metric("likes_given", tl3.num_likes_given, tl3.min_likes_given),
+          downgrade_metric("likes_received", tl3.num_likes_received, tl3.min_likes_received),
+          downgrade_metric(
+            "likes_received_users",
+            tl3.num_likes_received_users,
+            tl3.min_likes_received_users,
+          ),
+          downgrade_metric(
+            "likes_received_days",
+            tl3.num_likes_received_days,
+            tl3.min_likes_received_days,
+          ),
+        ]
+      end
     end
 
     # === Metric helpers ===

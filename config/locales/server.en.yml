@@ -2,3 +2,5 @@ en:
   site_settings:
     trustlevel_display_enabled: "Enable the Trust Level Display plugin"
     trustlevel_display_visibility: "Trust Level progress page visibility"
+    trustlevel_display_tl4_application_enabled: "Enable the TL4 application entry (private message to admins)"
+    trustlevel_display_tl4_application_group: "Group that receives TL4 application private messages"

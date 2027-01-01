@@ -67,6 +67,20 @@ describe TrustLevelDisplay::TrustLevelDisplayController do
       expect(response.status).to eq(403)
     end
 
+    it "returns TL4 upgrade conditions for a TL3 user" do
+      user.update!(trust_level: TrustLevel[3])
+      sign_in(user)
+      get "/trustlevel/progress/#{user.username}.json"
+      expect(response.status).to eq(200)
+
+      json = response.parsed_body
+      expect(json["trust_level"]).to eq(3)
+      expect(json["next_level"]).to eq(4)
+      expect(json["is_tl4"]).to be false
+      expect(json["requirements"]).to be_present
+      expect(json["requirements"].map { |r| r["name"] }).to include("days_visited", "likes_given")
+    end
+
     it "returns progress for a TL4 user" do
       user.update!(trust_level: TrustLevel[4])
       sign_in(user)

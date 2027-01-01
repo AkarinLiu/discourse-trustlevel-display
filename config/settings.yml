@@ -9,3 +9,9 @@ trustlevel_display:
       - "only_self"
       - "everyone"
     client: true
+  trustlevel_display_tl4_application_enabled:
+    default: true
+    client: true
+  trustlevel_display_tl4_application_group:
+    default: "admins"
+    client: true

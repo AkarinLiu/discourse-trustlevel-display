@@ -2,11 +2,16 @@ import Component from "@glimmer/component";
 import { tracked } from "@glimmer/tracking";
 import { on } from "@ember/modifier";
 import { action } from "@ember/object";
+import { service } from "@ember/service";
 import dIcon from "discourse/ui-kit/helpers/d-icon";
 import { i18n } from "discourse-i18n";
 import TlProgressBar from "../../components/tl-progress-bar.gjs";
 
 export default class UserTrustLevelDisplay extends Component {
+  @service composer;
+  @service currentUser;
+  @service siteSettings;
+
   @tracked showDetails = false;
 
   get model() {
@@ -45,6 +50,25 @@ export default class UserTrustLevelDisplay extends Component {
     });
   }
 
+  get showTl4Note() {
+    return !this.model.is_tl4 && this.model.next_level === 4;
+  }
+
+  get showTl4Application() {
+    return (
+      this.showTl4Note &&
+      this.siteSettings.trustlevel_display_enabled &&
+      this.siteSettings.trustlevel_display_tl4_application_enabled &&
+      this.currentUser &&
+      this.currentUser.username === this.user?.username
+    );
+  }
+
+  get applicationGroup() {
+    const group = this.siteSettings.trustlevel_display_tl4_application_group;
+    return group?.trim() || "admins";
+  }
+
   get overallProgressLabel() {
     return `${this.model.overall_progress_percent}%`;
   }
@@ -67,6 +91,18 @@ export default class UserTrustLevelDisplay extends Component {
   @action
   toggleDetails() {
     this.showDetails = !this.showDetails;
+  }
+
+  @action
+  applyForTl4() {
+    this.composer.openNewMessage({
+      recipients: this.applicationGroup,
+      title: i18n("trustlevel_display.tl4_application_title"),
+      body: i18n("trustlevel_display.tl4_application_body", {
+        progress: this.model.overall_progress_percent,
+        url: window.location.href,
+      }),
+    });
   }
 
   <template>
@@ -109,6 +145,25 @@ export default class UserTrustLevelDisplay extends Component {
             </div>
           </div>
         </div>
+
+        {{#if this.showTl4Note}}
+          <div class="tl-display-page__tl4-note">
+            {{dIcon "circle-info"}}
+            <div class="tl-display-page__tl4-note-content">
+              <span>{{i18n "trustlevel_display.tl4_manual_note"}}</span>
+              {{#if this.showTl4Application}}
+                <button
+                  class="btn btn-primary tl-display-page__tl4-apply"
+                  type="button"
+                  {{on "click" this.applyForTl4}}
+                >
+                  {{dIcon "envelope"}}
+                  {{i18n "trustlevel_display.apply_for_tl4"}}
+                </button>
+              {{/if}}
+            </div>
+          </div>
+        {{/if}}
 
         <div class="tl-display-page__overall">
           <h3>{{i18n "trustlevel_display.overall_progress"}}</h3>

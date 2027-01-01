@@ -2,3 +2,5 @@ zh_CN:
   site_settings:
     trustlevel_display_enabled: "启用信任级别显示插件"
     trustlevel_display_visibility: "信任级别进度页面可见性"
+    trustlevel_display_tl4_application_enabled: "启用 TL4 申请入口（私信管理员）"
+    trustlevel_display_tl4_application_group: "接收 TL4 申请私信的群组名称"

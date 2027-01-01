@@ -142,6 +142,24 @@ describe TrustLevelDisplay::TrustLevelProgress do
   describe "#requirements for TL3" do
     before { user.update!(trust_level: TrustLevel[3]) }
 
+    it "returns TL4 upgrade reference requirements based on TL3 metrics" do
+      progress = described_class.new(user)
+      reqs = progress.requirements
+
+      expect(reqs.size).to eq(12)
+      expect(reqs.map { |r| r[:name] }).to include(
+        "days_visited",
+        "likes_given",
+        "likes_received",
+        "num_flagged_posts",
+      )
+    end
+
+    it "calculates overall progress from the TL4 reference requirements" do
+      progress = described_class.new(user)
+      expect(progress.overall_progress_percent).to be_between(0, 100)
+    end
+
     it "returns TL3 requirements with at-risk flags" do
       progress = described_class.new(user)
       reqs = progress.requirements
